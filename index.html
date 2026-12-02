@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>SPACE DUEL — Arcade Edition</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="arcade-cabinet">
+    <!-- Верхняя неоновая вывеска автомата (Marquee) -->
+    <div class="marquee">
+      <div class="marquee-bolts"><span></span><span></span></div>
+      <div class="marquee-title">
+        <span class="neon-cyan">SPACE</span> <span class="neon-pink">DUEL</span>
+      </div>
+      <div class="marquee-sub">★ ARCADE SYSTEM 1991 • FIRST TO 3 WINS ★</div>
+    </div>
+
+    <!-- Углубление под кинескоп (Screen Bezel) -->
+    <div class="screen-bezel">
+      <div class="crt-wrapper">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="crt-overlay"></div>
+      </div>
+    </div>
+
+    <!-- Нижняя панель управления автомата (Control Deck) -->
+    <div class="control-deck">
+      <div class="deck-left">
+        <!-- Интерактивный джойстик -->
+        <div class="joystick-base">
+          <div class="joystick-stick" id="joystickStick"></div>
+        </div>
+
+        <!-- Три интерактивные аркадные кнопки -->
+        <div class="arcade-buttons">
+          <div class="btn-wrapper">
+            <div class="arcade-btn btn-fire" id="btnFire"></div>
+            <span>FIRE</span>
+          </div>
+          <div class="btn-wrapper">
+            <div class="arcade-btn btn-shield" id="btnShield"></div>
+            <span>SHIELD</span>
+          </div>
+          <div class="btn-wrapper">
+            <div class="arcade-btn btn-pause" id="btnPause"></div>
+            <span>PAUSE</span>
+          </div>
+        </div>
+
+        <div class="controls-legend">
+          <div><span class="key-badge">W A S D</span> ПОЛЁТ</div>
+          <div><span class="key-badge">ПРОБЕЛ</span> ОГОНЬ &nbsp; <span class="key-badge">SHIFT</span> ЩИТ</div>
+          <div><span class="key-badge">P</span> ПАУЗА &nbsp; <span class="key-badge">R</span> РЕСТАРТ</div>
+        </div>
+      </div>
+
+      <div class="deck-center">
+        <button class="coin-slot" id="coinSlot" title="Нажмите, чтобы бросить монетку и начать игру">
+          <span class="coin-text">25¢<br>PUSH</span>
+        </button>
+      </div>
+
+      <div class="deck-right">
+        <div class="setting-group">
+          <label for="volumeSlider">ЗВУК</label>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.25">
+        </div>
+        <div class="setting-group">
+          <label for="botDifficulty">СЛОЖНОСТЬ</label>
+          <select id="botDifficulty">
+            <option value="easy">EASY (ЛЕГКО)</option>
+            <option value="medium" selected>NORMAL (СРЕДНЕ)</option>
+            <option value="hard">HARD (СЛОЖНО)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

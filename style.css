@@ -1,0 +1,303 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #1a162b 0%, #09080f 100%);
+  font-family: 'Rubik', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #e0e0e0;
+}
+
+.arcade-cabinet {
+  width: 860px;
+  background: linear-gradient(180deg, #252836 0%, #191b24 100%);
+  border: 4px solid #393e52;
+  border-radius: 24px 24px 12px 12px;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.85),
+    0 0 35px rgba(102, 252, 241, 0.12),
+    inset 0 2px 4px rgba(255, 255, 255, 0.15);
+  padding: 18px 24px 24px;
+  position: relative;
+}
+
+.marquee {
+  background: linear-gradient(135deg, #120924 0%, #241042 50%, #120924 100%);
+  border: 3px solid #4a4e69;
+  border-radius: 12px;
+  padding: 12px 20px;
+  margin-bottom: 16px;
+  text-align: center;
+  position: relative;
+  box-shadow:
+    inset 0 0 25px rgba(255, 42, 133, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.marquee-bolts {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.marquee-bolts span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6c728c;
+  box-shadow: inset 1px 1px 2px #000;
+}
+
+.marquee-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 26px;
+  letter-spacing: 3px;
+  margin-bottom: 6px;
+}
+
+.neon-cyan {
+  color: #66fcf1;
+  text-shadow: 0 0 8px #66fcf1, 0 0 20px rgba(102, 252, 241, 0.7);
+}
+
+.neon-pink {
+  color: #ff2a85;
+  text-shadow: 0 0 8px #ff2a85, 0 0 20px rgba(255, 42, 133, 0.7);
+}
+
+.marquee-sub {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #ffd166;
+  letter-spacing: 2px;
+  text-shadow: 0 0 6px rgba(255, 209, 102, 0.6);
+}
+
+.screen-bezel {
+  background: #101117;
+  padding: 14px;
+  border-radius: 18px;
+  border: 3px solid #2e3244;
+  box-shadow: inset 0 8px 20px rgba(0, 0, 0, 0.9);
+}
+
+.crt-wrapper {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 18px rgba(102, 252, 241, 0.2);
+}
+
+canvas {
+  display: block;
+  background-color: #000000;
+}
+
+.crt-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%),
+    radial-gradient(circle at 50% 50%, transparent 65%, rgba(0, 0, 0, 0.45) 100%);
+  background-size: 100% 4px, 100% 100%;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7);
+}
+
+.control-deck {
+  margin-top: 16px;
+  background: linear-gradient(180deg, #2d3142 0%, #1f222e 100%);
+  border: 2px solid #454b66;
+  border-radius: 10px 10px 16px 16px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.12);
+}
+
+.deck-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.joystick-base {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #11131a;
+  border: 3px solid #4a5068;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 4px 8px #000;
+  position: relative;
+}
+
+.joystick-stick {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff5c9d, #c9184a);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.85);
+  transition: transform 0.08s ease-out;
+}
+
+.arcade-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-wrapper span {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6.5px;
+  color: #8d99ae;
+}
+
+.arcade-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid #12141d;
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.06s ease;
+}
+
+.btn-fire {
+  background: radial-gradient(circle at 35% 35%, #ff4d6d, #a4133c);
+  box-shadow: 0 4px 0 #590d22, 0 6px 10px rgba(0, 0, 0, 0.6);
+}
+
+.btn-fire.active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #590d22, 0 0 16px #ff2a85;
+  filter: brightness(1.35);
+}
+
+.btn-shield {
+  background: radial-gradient(circle at 35% 35%, #4cc9f0, #1d4ed8);
+  box-shadow: 0 4px 0 #1e3a8a, 0 6px 10px rgba(0, 0, 0, 0.6);
+}
+
+.btn-shield.active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1e3a8a, 0 0 16px #4cc9f0;
+  filter: brightness(1.35);
+}
+
+.btn-pause {
+  background: radial-gradient(circle at 35% 35%, #ffd166, #d97706);
+  box-shadow: 0 4px 0 #78350f, 0 6px 10px rgba(0, 0, 0, 0.6);
+}
+
+.btn-pause.active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #78350f, 0 0 16px #ffd166;
+  filter: brightness(1.3);
+}
+
+.controls-legend {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #b8c1ec;
+}
+
+.key-badge {
+  display: inline-block;
+  background: #14161f;
+  border: 1px solid #66fcf1;
+  color: #66fcf1;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Кликабельный монетоприёмник */
+.coin-slot {
+  width: 54px;
+  height: 62px;
+  background: linear-gradient(180deg, #ff4d6d 0%, #a4133c 100%);
+  border: 3px solid #161821;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  box-shadow:
+    0 0 12px rgba(255, 77, 109, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.coin-slot:hover {
+  box-shadow: 0 0 18px rgba(255, 77, 109, 0.85), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+}
+
+.coin-slot:active {
+  transform: scale(0.94);
+}
+
+.coin-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  line-height: 1.4;
+  color: #fff3b0;
+  text-shadow: 1px 1px 0 #590d22;
+}
+
+.deck-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.setting-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd166;
+}
+
+.setting-group input[type="range"] {
+  width: 100px;
+  accent-color: #ff2a85;
+  cursor: pointer;
+}
+
+.setting-group select {
+  background: #12141d;
+  color: #66fcf1;
+  border: 1px solid #45a29e;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
